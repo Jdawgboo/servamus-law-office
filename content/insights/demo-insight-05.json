@@ -1,0 +1,63 @@
+{
+  "slug": "demo-insight-05",
+  "published": true,
+  "demo": true,
+  "title": "[Publication Title — Demonstration Content 05]",
+  "category": "publications",
+  "date": "2026-08-21",
+  "authors": [
+    "partner-01",
+    "senior-associate-02"
+  ],
+  "practiceAreas": [
+    "practice-area-02"
+  ],
+  "excerpt": "[Demonstration content] A one- or two-sentence standfirst summarising this publication for readers browsing the insights listing.",
+  "body": [
+    {
+      "type": "p",
+      "text": "[Demonstration content] This publication illustrates the Servamus insight template. It will be replaced by an article supplied by the firm; the text below describes how the template behaves so that editors can see each element in context."
+    },
+    {
+      "type": "h2",
+      "text": "[Section heading — Placeholder]"
+    },
+    {
+      "type": "p",
+      "text": "Body copy is set in a clean sans-serif at a comfortable size, with the line length limited to roughly sixty-five characters. Generous paragraph spacing and a calm vertical rhythm are intended to make long-form legal commentary easy to read on any screen."
+    },
+    {
+      "type": "p",
+      "text": "Headings divide the argument into clear stages. Two levels are available — a principal section heading and a smaller sub-heading — so that complex analysis can be structured without visual clutter."
+    },
+    {
+      "type": "h3",
+      "text": "[Sub-heading — Placeholder]"
+    },
+    {
+      "type": "p",
+      "text": "Lists are useful for setting out elements of a test, procedural steps or practical considerations:"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "[First point — Placeholder]",
+        "[Second point — Placeholder]",
+        "[Third point — Placeholder]"
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "Pull quotes draw attention to a single, important idea within the piece.",
+      "cite": "[Attribution — Placeholder]"
+    },
+    {
+      "type": "h2",
+      "text": "[Concluding section — Placeholder]"
+    },
+    {
+      "type": "p",
+      "text": "Each insight closes with its authors, related practice areas and further reading, so that readers can move naturally from commentary to the people and expertise behind it. This content is general information and not legal advice."
+    }
+  ]
+}

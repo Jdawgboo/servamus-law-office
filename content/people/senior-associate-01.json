@@ -1,0 +1,48 @@
+{
+  "slug": "senior-associate-01",
+  "order": 1,
+  "published": true,
+  "name": "[Senior Associate Name 01 — Placeholder]",
+  "role": "senior-associate",
+  "designation": "[Designation — Senior Associate]",
+  "practiceAreas": [
+    "practice-area-01",
+    "practice-area-05"
+  ],
+  "shortBio": "[Short biography — two sentences introducing professional background and current focus. To be supplied.]",
+  "biography": [
+    "[Biography paragraph 1 — Placeholder. Professional background, current practice and the kinds of matters this lawyer leads or supports.]",
+    "[Biography paragraph 2 — Placeholder. Professional journey, previous roles and notable areas of experience, where the firm wishes to publish them.]"
+  ],
+  "expertise": [
+    "[Area of expertise — Placeholder]",
+    "[Area of expertise — Placeholder]",
+    "[Area of expertise — Placeholder]"
+  ],
+  "experience": [
+    "[Previous role, organisation and years — Placeholder]",
+    "[Previous role, organisation and years — Placeholder]"
+  ],
+  "education": [
+    "[Degree, institution and year — Placeholder]",
+    "[Professional qualification or admission — Placeholder]"
+  ],
+  "memberships": [
+    "[Professional body or bar membership — Placeholder]"
+  ],
+  "selectedMatters": [
+    "[Representative matter, where disclosure is permitted — Placeholder]",
+    "[Representative matter, where disclosure is permitted — Placeholder]"
+  ],
+  "speaking": [
+    "[Event, topic and year — Placeholder]"
+  ],
+  "languages": [
+    "[Language — Placeholder]",
+    "[Language — Placeholder]"
+  ],
+  "email": "",
+  "phone": "",
+  "linkedin": "",
+  "portrait": null
+}

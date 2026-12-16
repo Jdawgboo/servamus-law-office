@@ -1,0 +1,79 @@
+{
+  "_comment": "Each section completes the phrase 'We Are …'. Reorder the array to change the homepage sequence; set enabled:false to hide. 'variant' selects the editorial composition: portraits | typographic | philosophy | index | interlude | publications | closing.",
+  "sections": [
+    {
+      "id": "experienced",
+      "enabled": true,
+      "statement": "Experienced",
+      "variant": "portraits",
+      "lede": "The firm is the sum of the people within it — their training, the matters they have carried and the judgment those matters have formed.",
+      "body": [
+        "[Partner journeys — Placeholder. A short narrative introducing the partners’ professional backgrounds, previous roles and the experience they bring to Servamus. To be supplied by the firm.]"
+      ],
+      "link": { "label": "Meet our people", "href": "/our-people" }
+    },
+    {
+      "id": "strategic",
+      "enabled": true,
+      "statement": "Strategic",
+      "variant": "typographic",
+      "lede": "Complex matters reward patience before they reward force. We take the time to understand a problem in full before deciding how it should be met.",
+      "body": [],
+      "points": [
+        { "title": "Understand", "text": "The objective, the context and what is truly at stake for the client." },
+        { "title": "Assess", "text": "The law, the evidence and the risks — weighed candidly, including the uncomfortable ones." },
+        { "title": "Determine", "text": "A course of action that is proportionate, considered and clearly explained." }
+      ],
+      "link": { "label": "Our approach", "href": "/the-firm#approach" }
+    },
+    {
+      "id": "independent",
+      "enabled": true,
+      "statement": "Independent",
+      "variant": "philosophy",
+      "lede": "Good advice is objective advice. Our counsel is shaped by the merits of a matter and the interests of the client — not by convenience or expectation.",
+      "body": [
+        "Independence is a discipline as much as a position. It means saying what a client needs to hear, testing our own assumptions, and keeping our professional judgment our own."
+      ],
+      "link": { "label": "Our philosophy", "href": "/the-firm#philosophy" }
+    },
+    {
+      "id": "our-work",
+      "enabled": true,
+      "statement": "Our Work",
+      "variant": "index",
+      "lede": "What we do is the clearest expression of who we are.",
+      "body": [],
+      "link": { "label": "All practice areas", "href": "/practice-areas" }
+    },
+    {
+      "id": "resolute",
+      "enabled": true,
+      "statement": "Resolute",
+      "variant": "interlude",
+      "lede": "Preparation is where resolve becomes visible — in the detail of the record, the precision of the argument and the steadiness to see a matter through.",
+      "body": [],
+      "link": { "label": "How we work", "href": "/the-firm#approach" }
+    },
+    {
+      "id": "engaged",
+      "enabled": true,
+      "statement": "Engaged",
+      "variant": "publications",
+      "lede": "We contribute to the conversation around the law — through commentary, research and the exchange of ideas with our profession.",
+      "body": [],
+      "link": { "label": "All insights", "href": "/insights" }
+    },
+    {
+      "id": "committed",
+      "enabled": true,
+      "statement": "Committed",
+      "variant": "closing",
+      "lede": "Every engagement is a relationship of trust. We take responsibility for that trust seriously — in our candour, our confidentiality and the care we bring to each matter.",
+      "body": [
+        "[Client relationship philosophy — Placeholder. A short statement on how the firm works with clients, to be approved by Servamus.]"
+      ],
+      "link": { "label": "About the firm", "href": "/the-firm" }
+    }
+  ]
+}

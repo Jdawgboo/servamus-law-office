@@ -1,0 +1,117 @@
+# Decap CMS configuration — edits the JSON files in /content through Git.
+# Authentication: configure the `backend` below (see README → "Content management").
+backend:
+  name: github
+  repo: OWNER/REPOSITORY        # ← replace with the firm's repository
+  branch: main
+# For local editing without auth, run `npx decap-server` and uncomment:
+# local_backend: true
+
+media_folder: public/images/uploads
+public_folder: /images/uploads
+publish_mode: editorial_workflow   # drafts → review → publish
+
+collections:
+  - name: practice-areas
+    label: Practice Areas
+    folder: content/practice-areas
+    extension: json
+    format: json
+    create: true
+    slug: "{{fields.slug}}"
+    identifier_field: title
+    fields:
+      - { name: slug, label: Slug (URL), widget: string, pattern: ['^[a-z0-9-]+$', 'Lowercase letters, numbers and hyphens'] }
+      - { name: order, label: Display order, widget: number, value_type: int }
+      - { name: published, label: Published, widget: boolean, default: true }
+      - { name: title, label: Title, widget: string }
+      - { name: summary, label: Summary (listings), widget: text }
+      - { name: intro, label: Introductory statement, widget: text }
+      - { name: description, label: Description of work (paragraphs), widget: list, field: { name: p, label: Paragraph, widget: text } }
+      - { name: services, label: Specific services, widget: list }
+      - { name: matters, label: Types of matters handled, widget: list }
+      - { name: sectors, label: Sectors, widget: list, required: false }
+      - { name: jurisdictions, label: Jurisdictions, widget: list, required: false }
+
+  - name: people
+    label: Our People
+    folder: content/people
+    extension: json
+    format: json
+    create: true
+    slug: "{{fields.slug}}"
+    identifier_field: name
+    fields:
+      - { name: slug, label: Slug (URL), widget: string }
+      - { name: order, label: Order within role, widget: number, value_type: int }
+      - { name: published, label: Published, widget: boolean, default: true }
+      - { name: name, label: Full name, widget: string }
+      - { name: role, label: Category, widget: select, options: [partner, counsel, senior-associate, associate] }
+      - { name: designation, label: Designation, widget: string }
+      - { name: portrait, label: Portrait (4:5), widget: image, required: false }
+      - { name: practiceAreas, label: Practice areas, widget: relation, collection: practice-areas, search_fields: [title], value_field: slug, display_fields: [title], multiple: true }
+      - { name: shortBio, label: Short biography, widget: text }
+      - { name: biography, label: Biography (paragraphs), widget: list, field: { name: p, label: Paragraph, widget: text } }
+      - { name: expertise, label: Areas of expertise, widget: list }
+      - { name: experience, label: Professional experience, widget: list }
+      - { name: education, label: Education & qualifications, widget: list }
+      - { name: memberships, label: Memberships, widget: list, required: false }
+      - { name: selectedMatters, label: Selected matters (where disclosure permitted), widget: list, required: false }
+      - { name: speaking, label: Speaking engagements, widget: list, required: false }
+      - { name: languages, label: Languages, widget: list, required: false }
+      - { name: email, label: Email, widget: string, required: false }
+      - { name: phone, label: Telephone, widget: string, required: false }
+      - { name: linkedin, label: LinkedIn URL, widget: string, required: false }
+
+  - name: insights
+    label: Insights
+    folder: content/insights
+    extension: json
+    format: json
+    create: true
+    slug: "{{fields.slug}}"
+    identifier_field: title
+    fields:
+      - { name: slug, label: Slug (URL), widget: string }
+      - { name: published, label: Published, widget: boolean, default: true }
+      - { name: demo, label: Demonstration content, widget: boolean, default: false }
+      - { name: title, label: Title, widget: string }
+      - { name: category, label: Category, widget: select, options: [articles, legal-updates, case-analysis, research-papers, publications, news, events] }
+      - { name: date, label: Publication date, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
+      - { name: authors, label: Authors, widget: relation, collection: people, search_fields: [name], value_field: slug, display_fields: [name], multiple: true }
+      - { name: practiceAreas, label: Practice areas, widget: relation, collection: practice-areas, search_fields: [title], value_field: slug, display_fields: [title], multiple: true }
+      - { name: excerpt, label: Standfirst, widget: text }
+      - name: body
+        label: Body
+        widget: list
+        types:
+          - { name: p, label: Paragraph, widget: object, fields: [{ name: text, label: Text, widget: text }] }
+          - { name: h2, label: Heading, widget: object, fields: [{ name: text, label: Text, widget: string }] }
+          - { name: h3, label: Sub-heading, widget: object, fields: [{ name: text, label: Text, widget: string }] }
+          - { name: ul, label: List, widget: object, fields: [{ name: items, label: Items, widget: list }] }
+          - { name: quote, label: Quote, widget: object, fields: [{ name: text, label: Quote, widget: text }, { name: cite, label: Attribution, widget: string, required: false }] }
+        typeKey: type
+
+  - name: vacancies
+    label: Vacancies
+    folder: content/vacancies
+    extension: json
+    format: json
+    create: true
+    slug: "{{fields.slug}}"
+    fields:
+      - { name: slug, label: Slug, widget: string }
+      - { name: published, label: Published, widget: boolean, default: true }
+      - { name: title, label: Role title, widget: string }
+      - { name: type, label: Type, widget: string }
+      - { name: location, label: Location, widget: string }
+      - { name: summary, label: Summary, widget: text }
+      - { name: closingDate, label: Closing date, widget: datetime, format: "YYYY-MM-DD", time_format: false, required: false }
+      - { name: applyHref, label: Apply link, widget: string, default: "#submit-cv" }
+
+  - name: pages
+    label: Site & Pages
+    files:
+      - { name: site, label: Site settings & contact details, file: content/site.json, format: json, fields: [{ name: name, label: Firm name, widget: string }, { name: tagline, label: Tagline, widget: string }, { name: description, label: Default meta description, widget: text }, { name: prelaunch, label: "Pre-launch (hide from search engines)", widget: boolean }, { name: contact, label: Contact, widget: object, fields: [{ name: addressLines, label: Address lines, widget: list }, { name: email, label: Email (display), widget: string }, { name: emailHref, label: Email (address for link), widget: string, required: false }, { name: phone, label: Telephone (display), widget: string }, { name: phoneHref, label: "Telephone (digits for link, e.g. +441234567890)", widget: string, required: false }, { name: hours, label: Office hours, widget: list }, { name: mapEmbedUrl, label: Map embed URL, widget: string, required: false }, { name: directionsUrl, label: Directions URL, widget: string, required: false }, { name: recruitmentEmail, label: Recruitment email (display), widget: string }, { name: recruitmentEmailHref, label: Recruitment email (address), widget: string, required: false }] }, { name: social, label: Social, widget: object, fields: [{ name: linkedin, label: LinkedIn URL, widget: string, required: false }] }] }
+      - { name: we-are, label: "Homepage — We Are narrative", file: content/we-are.json, format: json, fields: [{ name: sections, label: Sections (drag to reorder), widget: list, fields: [{ name: id, label: ID, widget: string }, { name: enabled, label: Show on homepage, widget: boolean }, { name: statement, label: "Completes “We Are …”", widget: string }, { name: variant, label: Layout, widget: select, options: [portraits, typographic, philosophy, index, interlude, publications, closing] }, { name: lede, label: Lead statement, widget: text }, { name: body, label: Supporting paragraphs, widget: list, required: false, field: { name: p, label: Paragraph, widget: text } }, { name: points, label: "Points (typographic layout)", widget: list, required: false, fields: [{ name: title, label: Title, widget: string }, { name: text, label: Text, widget: text }] }, { name: link, label: Link, widget: object, fields: [{ name: label, label: Label, widget: string }, { name: href, label: URL, widget: string }] }] }] }
+      - { name: home, label: Homepage — hero, introduction & contact invitation, file: content/home.json, format: json, fields: [{ name: hero, label: Hero, widget: object, fields: [{ name: fixedWord, label: Fixed word, widget: string }, { name: words, label: Changing words, widget: list }, { name: eyebrow, label: Eyebrow, widget: string }, { name: intro, label: Introductory line, widget: text }] }, { name: introduction, label: Introduction, widget: object, fields: [{ name: eyebrow, label: Eyebrow, widget: string }, { name: statement, label: Statement, widget: text }, { name: body, label: Paragraphs, widget: list, field: { name: p, label: Paragraph, widget: text } }, { name: link, label: Link, widget: object, fields: [{ name: label, widget: string }, { name: href, widget: string }] }] }, { name: contactInvitation, label: Contact invitation, widget: object, fields: [{ name: eyebrow, widget: string }, { name: heading, widget: string }, { name: body, widget: text }, { name: primary, widget: object, fields: [{ name: label, widget: string }, { name: href, widget: string }] }, { name: secondary, widget: object, fields: [{ name: label, widget: string }, { name: href, widget: string }] }] }] }

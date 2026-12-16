@@ -1,0 +1,30 @@
+{
+  "name": "servamus-law-office",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Servamus Law Office — editorial website",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "brand": "node scripts/build-wordmark.mjs"
+  },
+  "engines": {
+    "node": ">=20.9"
+  },
+  "dependencies": {
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "@fontsource/inter": "^5.3.1",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "opentype.js": "^2.0.0",
+    "typescript": "^7.0.2"
+  }
+}

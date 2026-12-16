@@ -1,0 +1,50 @@
+{
+  "intro": {
+    "eyebrow": "Careers",
+    "heading": "Work that asks the best of you.",
+    "lede": "We look for people who are intellectually curious, exacting in their work and committed to serving clients well.",
+    "body": [
+      "[Working at Servamus — Placeholder. An introduction to the firm as a workplace: its size, structure and what colleagues can expect. To be supplied by the firm.]"
+    ]
+  },
+  "culture": {
+    "heading": "Professional culture",
+    "body": [
+      "[Professional culture — Placeholder. A short description of how the firm works day to day, mentoring and professional development. To be supplied by the firm.]"
+    ],
+    "principles": [
+      { "title": "Exposure", "text": "[Placeholder — how junior lawyers gain responsibility and client contact.]" },
+      { "title": "Mentorship", "text": "[Placeholder — supervision, feedback and professional guidance.]" },
+      { "title": "Development", "text": "[Placeholder — training, continuing education and writing or speaking opportunities.]" }
+    ]
+  },
+  "opportunities": {
+    "heading": "Current opportunities",
+    "intro": "Open positions are listed below when available.",
+    "emptyState": "There are no open positions at present. We are nevertheless always pleased to hear from exceptional candidates — you are welcome to submit your CV below and we will keep it on file in accordance with our Privacy Policy."
+  },
+  "internships": {
+    "heading": "Internships",
+    "body": [
+      "[Internship programme — Placeholder. Eligibility, the structure of placements and what interns can expect to learn. To be supplied by the firm.]"
+    ],
+    "details": [
+      { "label": "Eligibility", "value": "[Placeholder]" },
+      { "label": "Duration", "value": "[Placeholder]" },
+      { "label": "Application window", "value": "[Placeholder]" }
+    ]
+  },
+  "process": {
+    "heading": "Application process",
+    "steps": [
+      { "title": "Apply", "text": "Submit your CV and a short covering note through the form below, or by email." },
+      { "title": "Review", "text": "Every application is read and considered. [Expected response time — Placeholder]." },
+      { "title": "Conversation", "text": "Shortlisted candidates are invited to meet members of the firm. [Interview format — Placeholder]." },
+      { "title": "Decision", "text": "We aim to communicate decisions promptly and with care, whatever the outcome." }
+    ]
+  },
+  "submit": {
+    "heading": "Submit your CV",
+    "intro": "Please attach your CV as a PDF or Word document (maximum 5 MB). We will use your information only to assess your application."
+  }
+}

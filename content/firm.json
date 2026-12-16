@@ -1,0 +1,66 @@
+{
+  "overview": {
+    "eyebrow": "Overview",
+    "heading": "A law office defined by service.",
+    "lede": "Servamus takes its name from the Latin for “we serve”. It is a reminder that the purpose of legal counsel is to advance the interests of those who place their trust in it.",
+    "body": [
+      "[Firm introduction — Placeholder. A concise account of the firm’s identity, professional orientation and principal work. To be supplied by Servamus.]",
+      "[Positioning — Placeholder. Where the firm works, whom it typically represents and what distinguishes its practice. To be supplied by Servamus.]"
+    ]
+  },
+  "philosophy": {
+    "eyebrow": "Our Philosophy",
+    "heading": "Three words. One discipline.",
+    "intro": "Our tagline is not a promise of particular results — no responsible lawyer can offer one. It describes the order in which we think about every matter.",
+    "pillars": [
+      {
+        "word": "Serve",
+        "title": "We Serve.",
+        "body": "Everything begins with understanding. Before we advise, we listen — to the objectives, interests and circumstances of those we represent — so that our counsel is directed at what genuinely matters to them."
+      },
+      {
+        "word": "Protect",
+        "title": "We Protect.",
+        "body": "We safeguard legal and commercial interests through considered advice and careful representation: identifying risk early, preserving positions and giving clients the clarity to make sound decisions."
+      },
+      {
+        "word": "Prevail",
+        "title": "We Prevail.",
+        "body": "We pursue effective outcomes through preparation, strategy and determined advocacy. To prevail is to bring rigour and resolve to every stage of a matter — whatever course it ultimately takes."
+      }
+    ],
+    "note": "The outcome of any legal matter depends on its particular facts and circumstances. Nothing on this website is a guarantee or prediction of any result."
+  },
+  "approach": {
+    "eyebrow": "Our Approach",
+    "heading": "Measured in analysis. Decisive in action.",
+    "intro": "Our approach is deliberate. It is designed to replace uncertainty with understanding, and to ensure that every step taken on a client’s behalf is a considered one.",
+    "steps": [
+      { "title": "Listen and understand", "body": "We begin with the client’s objectives and the full context of the matter — commercial, personal and procedural — rather than the legal question alone." },
+      { "title": "Analyse with rigour", "body": "We examine the law, the facts and the evidence closely, and test our conclusions against the strongest opposing view." },
+      { "title": "Assess risk candidly", "body": "We set out the risks, costs and realistic range of outcomes plainly, so that decisions are made with clear sight." },
+      { "title": "Develop the strategy", "body": "We shape a course of action that is proportionate to what is at stake and flexible enough to adapt as the matter evolves." },
+      { "title": "Act and communicate", "body": "We execute with precision and keep clients informed at each stage, explaining not only what is happening but why." }
+    ]
+  },
+  "values": {
+    "eyebrow": "Our Values",
+    "heading": "The standards we hold ourselves to.",
+    "note": "Proposed values for review — the firm should retain only those it formally adopts.",
+    "items": [
+      { "title": "Integrity", "body": "We act honestly and openly, with clients, courts, counterparties and one another." },
+      { "title": "Independence", "body": "Our advice is objective and our professional judgment is our own." },
+      { "title": "Precision", "body": "We attend to detail, because in law the detail is frequently decisive." },
+      { "title": "Confidentiality", "body": "We protect the information entrusted to us with the utmost care." },
+      { "title": "Diligence", "body": "We prepare thoroughly and follow through on every commitment." },
+      { "title": "Accountability", "body": "We take responsibility for our advice, our conduct and our work." }
+    ]
+  },
+  "history": {
+    "eyebrow": "History",
+    "heading": "Our story.",
+    "body": [
+      "[Firm history — Placeholder. The founding, development and milestones of Servamus Law Office, if the firm wishes to publish them. This section can be hidden until content is supplied.]"
+    ]
+  }
+}

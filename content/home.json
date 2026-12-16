@@ -1,0 +1,23 @@
+{
+  "hero": {
+    "fixedWord": "We",
+    "words": ["Serve.", "Protect.", "Prevail."],
+    "eyebrow": "Servamus Law Office",
+    "intro": "Considered legal counsel — prepared with care, argued with clarity and pursued with conviction."
+  },
+  "introduction": {
+    "eyebrow": "The Firm",
+    "statement": "Servamus is Latin for “we serve”. The name is a statement of purpose: that legal counsel begins with understanding the people it represents, and earns its value through preparation, judgment and resolve.",
+    "body": [
+      "[Firm introduction — Placeholder. Two or three sentences describing the firm’s identity, professional orientation and principal areas of work, to be supplied by Servamus.]"
+    ],
+    "link": { "label": "Discover the firm", "href": "/the-firm" }
+  },
+  "contactInvitation": {
+    "eyebrow": "Contact",
+    "heading": "Begin with a conversation.",
+    "body": "If you would like to discuss a matter, or simply to understand whether Servamus is the right firm to assist, we would be glad to hear from you.",
+    "primary": { "label": "Make an enquiry", "href": "/contact#enquiry" },
+    "secondary": { "label": "Office details", "href": "/contact#details" }
+  }
+}

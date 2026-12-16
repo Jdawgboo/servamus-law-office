@@ -1,0 +1,57 @@
+{
+  "privacy-policy": {
+    "title": "Privacy Policy",
+    "description": "How Servamus Law Office collects, uses and protects personal information.",
+    "updated": "[Date — Placeholder]",
+    "intro": "Template for review. This policy must be completed and approved by the firm, with reference to the data-protection law that applies in its jurisdiction, before the website is launched.",
+    "sections": [
+      { "heading": "Who we are", "body": ["[Legal entity name, registered address and data-controller details — Placeholder.]"] },
+      { "heading": "Information we collect", "body": ["Through this website we collect only the information you choose to provide — for example, when you submit an enquiry or a job application. This may include your name, email address, telephone number, organisation and the content of your message or CV.", "[Confirm whether any analytics or server logs are collected — Placeholder.]"] },
+      { "heading": "How we use your information", "body": ["We use the information you provide to respond to your enquiry, to assess applications for employment, and to meet our legal and regulatory obligations. We do not sell personal information."] },
+      { "heading": "Legal basis for processing", "body": ["[Applicable legal bases under the governing data-protection law — Placeholder.]"] },
+      { "heading": "Retention", "body": ["[Retention periods for enquiries and applications — Placeholder.]"] },
+      { "heading": "Sharing and transfers", "body": ["[Service providers (e.g. hosting, email delivery) and any cross-border transfers — Placeholder.]"] },
+      { "heading": "Your rights", "body": ["[Rights available to individuals and how to exercise them — Placeholder.]"] },
+      { "heading": "Contact", "body": ["[Data-protection contact details — Placeholder.]"] }
+    ]
+  },
+  "disclaimer": {
+    "title": "Website Disclaimer",
+    "description": "Important information about the content of this website.",
+    "updated": "[Date — Placeholder]",
+    "intro": "Template for review. The firm should confirm this wording against its professional-conduct rules before launch.",
+    "sections": [
+      { "heading": "No legal advice", "body": ["The content of this website is provided for general information only. It does not constitute legal advice and should not be relied upon as such. You should obtain specific advice on your particular circumstances before taking, or refraining from, any action."] },
+      { "heading": "No lawyer–client relationship", "body": ["Use of this website, and any communication sent through it, does not create a lawyer–client relationship. Such a relationship arises only when expressly agreed in writing by the firm."] },
+      { "heading": "Confidential information", "body": ["Please do not send confidential or time-sensitive information through this website or by unsolicited email. Information sent before a lawyer–client relationship has been established may not be treated as confidential or privileged."] },
+      { "heading": "No guarantee of outcome", "body": ["Descriptions of the firm’s work, philosophy or past matters do not guarantee or predict a similar outcome in any other matter. Every matter depends on its own facts and circumstances."] },
+      { "heading": "Accuracy and external links", "body": ["While care is taken to keep this website accurate and current, the law changes and content may not reflect the latest developments. Links to external websites are provided for convenience; the firm is not responsible for their content."] },
+      { "heading": "Regulatory information", "body": ["[Regulator, bar or professional-body registration details required in the firm’s jurisdiction — Placeholder.]"] }
+    ]
+  },
+  "terms-of-use": {
+    "title": "Terms of Use",
+    "description": "The terms governing use of the Servamus Law Office website.",
+    "updated": "[Date — Placeholder]",
+    "intro": "Template for review. These terms should be finalised and approved by the firm before launch.",
+    "sections": [
+      { "heading": "Acceptance", "body": ["By accessing this website you agree to these terms. If you do not agree, please do not use the website."] },
+      { "heading": "Intellectual property", "body": ["Unless otherwise stated, the content, design and brand elements of this website belong to Servamus Law Office. You may view and print content for personal, non-commercial reference, provided the source is acknowledged."] },
+      { "heading": "Acceptable use", "body": ["You must not use this website in any way that is unlawful, that could damage or impair its availability, or that attempts to gain unauthorised access to any system."] },
+      { "heading": "Limitation of liability", "body": ["[Limitation-of-liability wording appropriate to the firm’s jurisdiction — Placeholder.]"] },
+      { "heading": "Governing law", "body": ["[Governing law and jurisdiction — Placeholder.]"] }
+    ]
+  },
+  "cookie-policy": {
+    "title": "Cookie Policy",
+    "description": "How this website uses cookies and similar technologies.",
+    "updated": "[Date — Placeholder]",
+    "intro": "Template for review. As built, this website does not set any non-essential cookies. If analytics or third-party embeds (such as maps) are added, this policy — and, where required, a consent mechanism — must be updated.",
+    "sections": [
+      { "heading": "What cookies are", "body": ["Cookies are small text files placed on your device by websites you visit. They are widely used to make websites work, or to work more efficiently, and to provide information to site owners."] },
+      { "heading": "Cookies we use", "body": ["Strictly necessary: none are currently required for the operation of this website.", "Analytics: if enabled, the website uses a cookieless analytics service that does not track individuals across sites. [Confirm configuration — Placeholder.]"] },
+      { "heading": "Third-party content", "body": ["[If a map or other third-party embed is enabled, list the provider and the cookies it may set — Placeholder.]"] },
+      { "heading": "Managing cookies", "body": ["You can control and delete cookies through your browser settings. Disabling cookies will not affect your ability to use this website."] }
+    ]
+  }
+}

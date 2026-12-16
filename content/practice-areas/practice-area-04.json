@@ -1,0 +1,30 @@
+{
+  "slug": "practice-area-04",
+  "order": 4,
+  "published": true,
+  "title": "[Practice Area 04]",
+  "summary": "[Demonstration content] A two-sentence summary of this area of practice, written for a reader deciding whether the firm can help. To be supplied by Servamus.",
+  "intro": "[Introductory statement — Practice Area 04. One or two sentences setting out the firm’s perspective on this area of law. To be supplied by Servamus.]",
+  "description": [
+    "[Description of work — Placeholder. A considered account of the work the firm undertakes in this area, the kinds of clients it represents and how it approaches matters.]",
+    "[Second paragraph — Placeholder. Optional further context: the regulatory landscape, recurring challenges or the firm’s particular depth of experience.]"
+  ],
+  "services": [
+    "[Specific service — Placeholder]",
+    "[Specific service — Placeholder]",
+    "[Specific service — Placeholder]",
+    "[Specific service — Placeholder]"
+  ],
+  "matters": [
+    "[Type of matter handled — Placeholder]",
+    "[Type of matter handled — Placeholder]",
+    "[Type of matter handled — Placeholder]"
+  ],
+  "sectors": [
+    "[Sector — Placeholder]",
+    "[Sector — Placeholder]"
+  ],
+  "jurisdictions": [
+    "[Jurisdiction — Placeholder]"
+  ]
+}

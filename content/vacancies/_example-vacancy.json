@@ -1,0 +1,10 @@
+{
+  "slug": "example-vacancy",
+  "published": false,
+  "title": "[Role Title — Example]",
+  "type": "[Full-time / Part-time]",
+  "location": "[Office — Placeholder]",
+  "summary": "[Two-sentence summary of the role. Files beginning with an underscore are ignored; copy this file without the underscore and set published to true to list a vacancy.]",
+  "closingDate": "",
+  "applyHref": "#submit-cv"
+}

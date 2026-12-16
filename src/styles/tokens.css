@@ -1,0 +1,80 @@
+/* ==========================================================================
+   Servamus design tokens
+   One source of truth for colour, type, spacing, grid and motion.
+   ========================================================================== */
+:root {
+  /* Colour — white and soft white stay dominant; blue is used selectively */
+  --c-white: #ffffff;
+  --c-soft: #f7f8f9;        /* alternate sections */
+  --c-cool: #e8ecef;        /* dividers, quiet backgrounds */
+  --c-pale: #dce4ea;        /* subtle blue backgrounds */
+  --c-ink: #202831;         /* charcoal — primary text, footer */
+  --c-muted: #66717b;       /* secondary text (AA on white & soft) */
+  --c-steel: #879dad;       /* decorative accents, large numerals */
+  --c-slate: #405d74;       /* links, highlights, small labels */
+  --c-mist: #c2cfd9;        /* secondary visual elements */
+  --c-line: var(--c-cool);
+  --c-line-strong: #d3dbe1;
+  --c-focus: var(--c-slate);
+  --c-error: #9b2c2c;
+  --c-success: #2f5d50;
+
+  /* Typography */
+  --serif: var(--font-cormorant), "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+  --sans: var(--font-inter), "Inter", "Helvetica Neue", Arial, system-ui, sans-serif;
+
+  --fs-hero: clamp(3.6rem, 11.2vw, 11rem);
+  --fs-xl: clamp(3.4rem, 9vw, 8.75rem);    /* We Are — full-width statements */
+  --fs-h1: clamp(2.9rem, 6.2vw, 6rem);     /* page titles */
+  --fs-h2: clamp(2.3rem, 4.6vw, 4.25rem);  /* section headings */
+  --fs-h3: clamp(1.6rem, 2.4vw, 2.25rem);
+  --fs-h4: clamp(1.3rem, 1.6vw, 1.55rem);
+  --fs-lede: clamp(1.45rem, 2.3vw, 2.125rem);
+  --fs-body-lg: 1.1875rem;
+  --fs-body: 1.0625rem;
+  --fs-sm: 0.9375rem;
+  --fs-xs: 0.8125rem;
+  --fs-label: 0.75rem;
+
+  --lh-tight: 1.02;
+  --lh-heading: 1.08;
+  --lh-lede: 1.32;
+  --lh-body: 1.68;
+
+  --track-label: 0.16em;
+  --track-caps: 0.08em;
+
+  /* Grid */
+  --max: 1440px;
+  --margin: clamp(1.25rem, 5vw, 4.5rem);
+  --gutter: clamp(1rem, 2.2vw, 2rem);
+  --measure: 65ch;
+
+  /* Vertical rhythm */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-5: 3rem;
+  --space-6: 4.5rem;
+  --space-7: clamp(4rem, 8vw, 7rem);
+  --section: clamp(5.5rem, 12vw, 11rem);
+
+  /* Header */
+  --header-h: 104px;
+  --header-h-compact: 72px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 180ms;
+  --dur: 320ms;
+  --dur-slow: 700ms;
+}
+
+@media (max-width: 1099px) {
+  :root {
+    --header-h: 80px;
+    --header-h-compact: 64px;
+  }
+}
