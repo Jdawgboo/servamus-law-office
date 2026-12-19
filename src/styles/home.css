@@ -75,7 +75,8 @@
   max-width: 36ch;
   font-size: var(--fs-body-lg);
   line-height: 1.6;
-  color: var(--c-muted);
+  /* a touch deeper than --c-muted so it holds AA contrast as the silk moves behind it */
+  color: color-mix(in srgb, var(--c-ink) 55%, var(--c-muted));
 }
 
 .hero__cta {
