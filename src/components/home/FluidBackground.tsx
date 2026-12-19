@@ -3,10 +3,14 @@
 import { useEffect, useRef, useState } from "react";
 
 /**
- * Light moving through glass / water.
+ * Layered silk — the homepage background.
  *
- * A single full-screen fragment shader (domain-warped value noise) rendered at
- * reduced resolution and scaled up — soft forms don't need full resolution.
+ * Several translucent sheets, each bounded by a slowly undulating curve that
+ * rises toward the upper right, are stacked back to front in the existing
+ * palette (white → pale → mist → steel → slate). Each sheet is lit along its
+ * crest and deepens below it, which gives the folds their depth. The upper
+ * left and the navigation band stay luminous so the statement remains legible.
+ *
  * Performance guards:
  *   • renders at 35–50% of CSS size, capped at ~30 fps
  *   • pauses when the hero is off-screen, the tab is hidden, or the user pauses motion
@@ -14,51 +18,16 @@ import { useEffect, useRef, useState } from "react";
  *   • no WebGL → the CSS gradient fallback underneath simply remains visible
  */
 
-const VERT = `attribute vec2 p;void main(){
-  vec2 uv = gl_FragCoord.xy / uRes;
-  vec2 p = vec2(uv.x * uRes.x / uRes.y, uv.y) * 0.9;
-  float t = uTime * 0.04;
+const VERT = `attribute vec2 p;
+void main(){ gl_Position = vec4(p, 0.0, 1.0); }`;
 
-  // two passes of domain warping give the slow, liquid folding
-  vec2 q = vec2(fbm(p + vec2(0.0, t)), fbm(p + vec2(5.2, 1.3) - t * 0.8));
-  vec2 r = vec2(fbm(p + 2.4 * q + vec2(1.7, 9.2) + t * 0.55), fbm(p + 2.4 * q + vec2(8.3, 2.8) - t * 0.45));
-  float f = fbm(p + 2.0 * r);
-
-  vec3 white = vec3(1.0);
-  vec3 pale  = vec3(0.863, 0.894, 0.918);  // #DCE4EA
-  vec3 lbg   = vec3(0.761, 0.812, 0.851);  // #C2CFD9
-  vec3 steel = vec3(0.529, 0.616, 0.678);  // #879DAD
-  vec3 slate = vec3(0.251, 0.365, 0.455);  // #405D74
-
-  // composition: luminous on the left (reading zone), deeper toward the lower right
-  float w = smoothstep(0.18, 1.0, uv.x * 0.85 + (1.0 - uv.y) * 0.3);
-  vec3 col = mix(white, pale, w * 0.9);
-
-  // flowing light-through-water forms
-  col = mix(col, lbg, smoothstep(0.42, 0.78, f) * (0.25 + 0.6 * w));
-  col = mix(col, steel, smoothstep(0.58, 0.9, r.y) * 0.5 * w);
-  col = mix(col, slate, smoothstep(0.72, 0.95, r.x * f * 1.55) * 0.16 * w);
-
-  // glassy light: a soft bright band that drifts along the folds
-  float band = pow(max(0.0, 1.0 - abs(f - 0.5 - 0.05 * sin(t * 2.0)) * 4.0), 3.0);
-  col = mix(col, white, band * 0.6);
-  float sh = pow(max(0.0, 1.0 - abs(r.x - r.y) * 7.0), 4.0);
-  col = mix(col, white, sh * 0.3);
-
-  // keep the navigation band and the far left calm
-  col = mix(col, white, (1.0 - smoothstep(0.0, 0.55, uv.x)) * 0.35);
-  col = mix(col, white, smoothstep(0.82, 1.0, uv.y) * 0.5);
-
-  gl_FragColor = vec4(col, 1.0);
-}`;
-
-const FRAG = (octaves: number) => `
+const FRAG = (layers: number) => `
 #ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
 #else
 precision mediump float;
 #endif
-#define OCT ${octaves}
+#define LAYERS ${layers}
 uniform vec2 uRes;
 uniform float uTime;
 
@@ -68,45 +37,67 @@ float noise(vec2 p){
   vec2 u = f * f * (3.0 - 2.0 * f);
   return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x), u.y);
 }
-float fbm(vec2 p){
-  float v = 0.0, a = 0.5;
-  mat2 m = mat2(1.6, 1.2, -1.2, 1.6);
-  for (int i = 0; i < OCT; i++) { v += a * noise(p); p = m * p; a *= 0.5; }
-  return v;
-}
 
 void main(){
-  vec2 uv = gl_FragCoord.xy / uRes;
-  vec2 p = vec2(uv.x * uRes.x / uRes.y, uv.y) * 1.35;
-  float t = uTime * 0.045;
-
-  // two passes of domain warping give the slow, liquid folding
-  vec2 q = vec2(fbm(p + vec2(0.0, t)), fbm(p + vec2(5.2, 1.3) - t * 0.8));
-  vec2 r = vec2(fbm(p + 2.6 * q + vec2(1.7, 9.2) + t * 0.55), fbm(p + 2.6 * q + vec2(8.3, 2.8) - t * 0.45));
-  float f = fbm(p + 2.2 * r);
+  vec2 uv = gl_FragCoord.xy / uRes;          // y points up
+  float t = uTime;
+  float asp = uRes.x / uRes.y;
+  // portrait screens: sample the middle of the composition so the waves keep their gentle rise
+  float wx = (uv.x - 0.5) * min(asp * 1.25, 1.0) + 0.5;
+  float portrait = 1.0 - smoothstep(0.75, 1.15, asp);
 
   vec3 white = vec3(1.0);
-  vec3 pale  = vec3(0.863, 0.894, 0.918);  // #DCE4EA
-  vec3 lbg   = vec3(0.761, 0.812, 0.851);  // #C2CFD9
-  vec3 steel = vec3(0.529, 0.616, 0.678);  // #879DAD
-  vec3 slate = vec3(0.251, 0.365, 0.455);  // #405D74
+  vec3 ice   = vec3(0.933, 0.949, 0.961);    // #EEF2F5
+  vec3 pale  = vec3(0.863, 0.894, 0.918);    // #DCE4EA
+  vec3 mist  = vec3(0.761, 0.812, 0.851);    // #C2CFD9
+  vec3 steel = vec3(0.529, 0.616, 0.678);    // #879DAD
+  vec3 slate = vec3(0.251, 0.365, 0.455);    // #405D74
 
-  vec3 col = mix(white, pale, smoothstep(0.30, 0.78, f));
-  col = mix(col, lbg, smoothstep(0.55, 1.05, length(q)) * 0.55);
-  col = mix(col, steel, smoothstep(0.60, 0.92, r.y) * 0.32);
-  col = mix(col, slate, smoothstep(0.70, 0.95, r.x * f * 1.5) * 0.10);
+  // atmosphere: luminous upper left, deepening toward the lower right
+  float diag = uv.x * 0.62 + (1.0 - uv.y) * 0.5;
+  vec3 col = mix(white, ice, smoothstep(0.0, 0.45, diag));
+  col = mix(col, pale, smoothstep(0.3, 0.9, diag));
+  col = mix(col, mist, smoothstep(0.7, 1.15, diag) * 0.8);
 
-  // glassy light: a soft bright band that drifts along the folds
-  float band = pow(max(0.0, 1.0 - abs(f - 0.56 - 0.05 * sin(t * 2.0)) * 5.0), 3.0);
-  col = mix(col, white, band * 0.55);
-  // faint caustic shimmer
-  float sh = pow(max(0.0, 1.0 - abs(r.x - r.y) * 9.0), 4.0);
-  col = mix(col, white, sh * 0.25);
+  for (int i = 0; i < LAYERS; i++) {
+    float fi = float(i);
+    float k = fi / float(LAYERS - 1);        // 0 = farthest sheet, 1 = nearest
+    float x = wx;
 
-  // keep the reading zone (left, and the navigation band at the top) luminous
-  float guard = 1.0 - smoothstep(0.05, 0.85, uv.x);
-  col = mix(col, white, guard * 0.38);
-  col = mix(col, white, smoothstep(0.80, 1.0, uv.y) * 0.45);
+    // crest line: a gentle dip on the left, rising toward the upper right
+    float c = 0.74 - k * 0.52
+            + 0.46 * smoothstep(0.08, 1.2, x)
+            - 0.05 * sin(x * 3.0 + 0.6 + fi * 0.4);
+    // slow, continuous undulation — each sheet at its own pace
+    c += 0.032 * sin(x * (2.1 + 0.35 * k) + t * (0.13 + 0.04 * k) + fi * 1.7);
+    c += 0.018 * sin(x * 4.4 - t * (0.07 + 0.02 * k) + fi * 2.3);
+    c += 0.05 * (noise(vec2(x * 1.4 + fi * 3.1, t * 0.045 + fi)) - 0.5);
+
+    float d = uv.y - c;                      // < 0 inside the sheet
+    float soft = mix(0.03, 0.008, k) + 0.02 * (1.0 - x);
+    float m = smoothstep(soft, -soft, d);
+
+    // body: lit at the crest, deepening into the fold below it
+    float depth = clamp(-d / (0.15 + 0.1 * k), 0.0, 1.0);
+    vec3 crest = mix(pale, white, 0.6);
+    vec3 deep = mix(mist, mix(steel, slate, 0.35 * k), (0.25 + 0.55 * k) * smoothstep(0.1, 1.0, x + 0.15));
+    vec3 body = mix(crest, deep, pow(depth, 0.85));
+
+    // sheets fade toward the far left, where the statement sits
+    float op = (0.5 + 0.45 * k) * smoothstep(-0.25, 0.45, x);
+    col = mix(col, body, m * op);
+
+    // silk sheen running along the crest
+    float rim = exp(-abs(d + soft * 0.4) / (0.005 + 0.012 * (1.0 - k)));
+    col = mix(col, white, rim * 0.62 * op);
+  }
+
+  // keep the reading zone and the navigation band calm
+  float guard = (1.0 - smoothstep(0.0, 0.62, uv.x)) * smoothstep(0.2, 0.7, uv.y);
+  col = mix(col, white, guard * 0.35);
+  col = mix(col, white, smoothstep(0.84, 1.0, uv.y) * 0.35);
+  // on portrait screens the statement spans the full width: lift that band
+  col = mix(col, white, portrait * smoothstep(0.26, 0.4, uv.y) * (1.0 - smoothstep(0.62, 0.78, uv.y)) * 0.5);
 
   gl_FragColor = vec4(col, 1.0);
 }`;
@@ -138,7 +129,7 @@ export function FluidBackground({ paused }: { paused: boolean }) {
       return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null;
     };
     const vs = compile(gl.VERTEX_SHADER, VERT);
-    const fs = compile(gl.FRAGMENT_SHADER, FRAG(mobile ? 3 : 4));
+    const fs = compile(gl.FRAGMENT_SHADER, FRAG(mobile ? 4 : 5));
     if (!vs || !fs) return;
     const prog = gl.createProgram()!;
     gl.attachShader(prog, vs);

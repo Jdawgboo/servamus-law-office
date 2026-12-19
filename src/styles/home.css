@@ -19,12 +19,13 @@
 .hero__grain { position: absolute; inset: 0; width: 100%; height: 100%; }
 /* Static fallback: composed so the hero is complete with motion and WebGL disabled */
 .hero__fallback {
+  /* A still frame of the silk: soft crests rising to the upper right, deepening toward the lower right */
   background:
-    radial-gradient(60% 70% at 82% 58%, rgba(135, 157, 173, 0.42) 0%, rgba(135, 157, 173, 0) 70%),
-    radial-gradient(45% 55% at 64% 82%, rgba(194, 207, 217, 0.9) 0%, rgba(194, 207, 217, 0) 70%),
-    radial-gradient(40% 50% at 92% 18%, rgba(220, 228, 234, 1) 0%, rgba(220, 228, 234, 0) 70%),
-    radial-gradient(30% 40% at 72% 40%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0) 70%),
-    linear-gradient(100deg, #ffffff 0%, #ffffff 30%, #eef2f5 62%, #dce4ea 100%);
+    linear-gradient(155deg, rgba(255, 255, 255, 0) 52%, rgba(255, 255, 255, 0.7) 56%, rgba(255, 255, 255, 0) 61%),
+    linear-gradient(155deg, rgba(255, 255, 255, 0) 66%, rgba(255, 255, 255, 0.55) 70%, rgba(255, 255, 255, 0) 75%),
+    radial-gradient(70% 80% at 96% 96%, rgba(135, 157, 173, 0.75) 0%, rgba(135, 157, 173, 0) 70%),
+    radial-gradient(55% 60% at 70% 88%, rgba(194, 207, 217, 0.9) 0%, rgba(194, 207, 217, 0) 70%),
+    linear-gradient(140deg, #ffffff 0%, #f6f8fa 32%, #e6ecf0 58%, #cdd8e0 82%, #b4c3cf 100%);
 }
 .hero__canvas { opacity: 0; transition: opacity 1.6s var(--ease); }
 .hero__canvas[data-ready] { opacity: 1; }
@@ -108,7 +109,7 @@
   font-size: var(--fs-label);
   letter-spacing: var(--track-label);
   text-transform: uppercase;
-  color: var(--c-muted);
+  color: var(--c-ink);
 }
 .scroll-cue__line { position: relative; width: 1px; height: 46px; background: var(--c-mist); overflow: hidden; }
 .scroll-cue__line::after {
@@ -127,11 +128,11 @@
   font-size: var(--fs-label);
   letter-spacing: var(--track-label);
   text-transform: uppercase;
-  color: var(--c-muted);
+  color: var(--c-ink);
   padding: 0.5rem 0;
 }
 .motion-toggle svg { width: 10px; height: 10px; }
-.motion-toggle:hover { color: var(--c-ink); }
+.motion-toggle:hover { color: var(--c-slate); }
 
 @media (max-width: 599px) {
   .hero__title { font-size: clamp(3.2rem, 17vw, 5rem); }
