@@ -90,7 +90,7 @@ export default async function PersonPage({ params }: Params) {
         {pubs.length > 0 && <RowSection label="Publications" id="publications"><InsightRows items={pubs} compact /></RowSection>}
         {person.speaking.length > 0 && <RowSection label="Speaking engagements" id="speaking"><LineList items={person.speaking} /></RowSection>}
         <div className="profile-body__back">
-          <Link href="/our-people" className="arrow-link"><span className="arrow arrow--back" aria-hidden="true">←</span> All professionals</Link>
+          <Link href="/our-people" className="arrow-link"><span className="arrow arrow--back" aria-hidden="true">←</span> Our people</Link>
         </div>
       </div>
 

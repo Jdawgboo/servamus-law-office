@@ -84,7 +84,7 @@ export type PracticeArea = {
   published?: boolean;
 };
 
-export type Role = "partner" | "senior-associate" | "associate" | "counsel";
+export type Role = "founder" | "partner" | "senior-associate" | "associate" | "counsel";
 
 export type Person = {
   slug: string;
@@ -169,6 +169,7 @@ export type LegalPage = {
 /* ───────────────────────────── Taxonomies ───────────────────────────── */
 
 export const ROLES: { id: Role; label: string; plural: string; param: string }[] = [
+  { id: "founder", label: "Founder", plural: "Founder", param: "founder" },
   { id: "partner", label: "Partner", plural: "Partners", param: "partners" },
   { id: "counsel", label: "Counsel", plural: "Counsel", param: "counsel" },
   { id: "senior-associate", label: "Senior Associate", plural: "Senior Associates", param: "senior-associates" },

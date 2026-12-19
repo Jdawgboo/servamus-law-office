@@ -204,6 +204,42 @@
 @media (max-width: 799px) { .people-grid, .people-grid--compact { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 459px) { .people-grid, .people-grid--compact { grid-template-columns: 1fr; } }
 
+/* People page: the founder leads, the associates sit beside them */
+.people-trio {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  row-gap: clamp(3rem, 6vw, 4.5rem);
+  align-items: start;
+  padding-top: clamp(1rem, 3vw, 2.5rem);
+}
+/* Founder: four columns. Associates: three each, dropped so all three portraits share a baseline. */
+.people-trio__item--featured { grid-column: 1 / span 4; }
+.people-trio__item:nth-child(2) { grid-column: 6 / span 3; }
+.people-trio__item:nth-child(3) { grid-column: 10 / span 3; }
+.people-trio__item:not(.people-trio__item--featured) { margin-top: calc((100% + var(--gutter)) / 3 * 1.25); }
+.people-trio__item:nth-child(n + 4) { grid-column: span 3; }
+.people-trio__link { display: grid; align-content: start; gap: 0.35rem; }
+.people-trio__link .portrait { margin-bottom: 1.1rem; transition: opacity var(--dur) var(--ease); }
+.people-trio__link:hover .portrait { opacity: 0.9; }
+.people-trio__role { font-size: var(--fs-label); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--c-slate); font-weight: 500; }
+.people-trio__name { font-family: var(--serif); font-weight: 400; font-size: 1.55rem; line-height: 1.18; transition: color var(--dur) var(--ease); }
+.people-trio__item--featured .people-trio__name { font-size: clamp(2rem, 3.2vw, 2.75rem); line-height: 1.08; letter-spacing: -0.01em; }
+.people-trio__designation { font-size: var(--fs-sm); color: var(--c-ink); }
+.people-trio__bio { font-size: var(--fs-sm); color: var(--c-muted); margin-top: 0.4rem; max-width: 46ch; }
+.people-trio__item--featured .people-trio__bio { font-size: var(--fs-body); }
+.people-trio__more { margin-top: 0.9rem; font-size: var(--fs-sm); font-weight: 500; color: var(--c-slate); }
+.people-trio__more .arrow { display: inline-block; transition: transform var(--dur) var(--ease); }
+.people-trio__link:hover .people-trio__name { color: var(--c-slate); }
+.people-trio__link:hover .people-trio__more .arrow { transform: translateX(4px); }
+@media (max-width: 899px) {
+  .people-trio__item:not(.people-trio__item--featured) { margin-top: 0; }
+  .people-trio__item--featured { grid-column: 2 / span 10; }
+  .people-trio__item:nth-child(2) { grid-column: 1 / span 6; }
+  .people-trio__item:nth-child(3) { grid-column: 7 / span 6; }
+  .people-trio__item:nth-child(n + 4) { grid-column: span 6; }
+}
+
 .profile-head { padding-block: clamp(3rem, 6vw, 5rem) clamp(3rem, 6vw, 5rem); }
 .profile-head__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
 .profile-head__crumbs { grid-column: 1 / -1; }

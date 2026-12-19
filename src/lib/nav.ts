@@ -1,4 +1,4 @@
-import { getPracticeAreas, ROLES, CATEGORIES } from "./content";
+import { getPeople, getPracticeAreas, CATEGORIES } from "./content";
 
 export type NavLink = { label: string; href: string };
 export type NavGroup = { id: string; label: string; href: string; intro: string; links: NavLink[] };
@@ -6,6 +6,7 @@ export type NavGroup = { id: string; label: string; href: string; intro: string;
 /** Primary navigation. Areas of expertise are generated from content. */
 export function getNavigation(): NavGroup[] {
   const practice = getPracticeAreas();
+  const people = getPeople();
   return [
     {
       id: "firm",
@@ -31,10 +32,7 @@ export function getNavigation(): NavGroup[] {
       label: "Our People",
       href: "/our-people",
       intro: "The lawyers behind our work.",
-      links: [
-        { label: "All Professionals", href: "/our-people" },
-        ...ROLES.filter((r) => r.id !== "counsel").map((r) => ({ label: r.plural, href: `/our-people?role=${r.param}` })),
-      ],
+      links: [{ label: "Meet Our People", href: "/our-people" }, ...people.map((p) => ({ label: p.name, href: `/our-people/${p.slug}` }))],
     },
     {
       id: "insights",

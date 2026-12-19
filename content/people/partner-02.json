@@ -1,7 +1,7 @@
 {
   "slug": "partner-02",
   "order": 2,
-  "published": true,
+  "published": false,
   "name": "[Partner Name 02 — Placeholder]",
   "role": "partner",
   "designation": "[Designation — Partner]",

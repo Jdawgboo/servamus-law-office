@@ -46,7 +46,7 @@ collections:
       - { name: order, label: Order within role, widget: number, value_type: int }
       - { name: published, label: Published, widget: boolean, default: true }
       - { name: name, label: Full name, widget: string }
-      - { name: role, label: Category, widget: select, options: [partner, counsel, senior-associate, associate] }
+      - { name: role, label: Category, widget: select, options: [founder, partner, counsel, senior-associate, associate] }
       - { name: designation, label: Designation, widget: string }
       - { name: portrait, label: Portrait (4:5), widget: image, required: false }
       - { name: practiceAreas, label: Practice areas, widget: relation, collection: practice-areas, search_fields: [title], value_field: slug, display_fields: [title], multiple: true }

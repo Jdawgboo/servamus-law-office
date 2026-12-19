@@ -222,14 +222,17 @@
   align-items: start;
 }
 .weare-portraits__text { grid-column: 1 / span 5; position: sticky; top: calc(var(--header-h-compact) + 3rem); }
+/* Founder larger on the left; the two associates stacked beside them */
 .weare-portraits__figures {
   grid-column: 7 / -1;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
   gap: var(--gutter);
+  align-items: start;
 }
 .weare-portrait { display: grid; gap: 0.35rem; }
-.weare-portrait--2 { margin-top: 38%; }
+.weare-portrait--1 { grid-row: 1 / span 2; }
+.weare-portrait--2 { margin-top: 22%; }
 .weare-portrait .portrait { margin-bottom: 0.9rem; transition: opacity var(--dur) var(--ease); }
 .weare-portrait:hover .portrait { opacity: 0.88; }
 .weare-portrait__name { font-family: var(--serif); font-size: 1.35rem; line-height: 1.2; }

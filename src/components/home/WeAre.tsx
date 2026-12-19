@@ -67,9 +67,10 @@ function WeAreBlock({ section: s, n, total, data }: { section: WeAreSection; n: 
   const id = `we-are-${s.id}`;
 
   switch (s.variant) {
-    /* Statement + staggered pair of partner portraits */
+    /* Statement + the founder, with the associates beside them */
     case "portraits": {
-      const pair = data.people.filter((p) => p.role === "partner").slice(0, 2);
+      const founder = data.people.find((p) => p.role === "founder") ?? data.people[0];
+      const pair = founder ? [founder, ...data.people.filter((p) => p !== founder).slice(0, 2)] : [];
       return (
         <section id={id} className="weare-block weare-portraits" aria-labelledby={`${id}-t`}>
           <div className="container weare-portraits__grid">
@@ -83,7 +84,7 @@ function WeAreBlock({ section: s, n, total, data }: { section: WeAreSection; n: 
             <div className="weare-portraits__figures">
               {pair.map((p, i) => (
                 <Link key={p.slug} href={`/our-people/${p.slug}`} className={`weare-portrait reveal weare-portrait--${i + 1}`}>
-                  <Portrait src={p.portrait} name={p.name} sizes="(min-width: 1024px) 24vw, 45vw" />
+                  <Portrait src={p.portrait} name={p.name} sizes={i === 0 ? "(min-width: 1024px) 28vw, 60vw" : "(min-width: 1024px) 18vw, 40vw"} />
                   <span className="weare-portrait__name">{p.name}</span>
                   <span className="weare-portrait__role">{roleOf(p.role).label}</span>
                 </Link>
