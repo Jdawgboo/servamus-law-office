@@ -107,7 +107,7 @@ export default function FirmPage() {
             {f.history.body.map((p, i) => <p key={i} className="body-lg">{p}</p>)}
             <div className="inline-links">
               <Link href="/our-people" className="arrow-link">Meet our people <span className="arrow" aria-hidden="true">→</span></Link>
-              <Link href="/practice-areas" className="arrow-link">Our practice areas <span className="arrow" aria-hidden="true">→</span></Link>
+              <Link href="/practice-areas" className="arrow-link">Our expertise <span className="arrow" aria-hidden="true">→</span></Link>
             </div>
           </div>
         </div>

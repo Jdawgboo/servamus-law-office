@@ -55,7 +55,7 @@ export default async function PersonPage({ params }: Params) {
             <dl className="facts facts--stacked">
               {areas.length > 0 && (
                 <div>
-                  <dt>Practice areas</dt>
+                  <dt>Expertise</dt>
                   <dd>
                     {areas.map((a, i) => (
                       <span key={a.slug}>{i > 0 && " · "}<Link href={`/practice-areas/${a.slug}`} className="text-link">{a.title}</Link></span>

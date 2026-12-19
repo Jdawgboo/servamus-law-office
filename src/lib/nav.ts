@@ -3,7 +3,7 @@ import { getPracticeAreas, ROLES, CATEGORIES } from "./content";
 export type NavLink = { label: string; href: string };
 export type NavGroup = { id: string; label: string; href: string; intro: string; links: NavLink[] };
 
-/** Primary navigation. Practice areas are generated from content. */
+/** Primary navigation. Areas of expertise are generated from content. */
 export function getNavigation(): NavGroup[] {
   const practice = getPracticeAreas();
   return [
@@ -21,10 +21,10 @@ export function getNavigation(): NavGroup[] {
     },
     {
       id: "practice",
-      label: "Practice Areas",
+      label: "Expertise",
       href: "/practice-areas",
       intro: "The areas of law in which we advise and represent.",
-      links: [{ label: "All Practice Areas", href: "/practice-areas" }, ...practice.map((p) => ({ label: p.title, href: `/practice-areas/${p.slug}` }))],
+      links: [{ label: "All Areas of Expertise", href: "/practice-areas" }, ...practice.map((p) => ({ label: p.title, href: `/practice-areas/${p.slug}` }))],
     },
     {
       id: "people",

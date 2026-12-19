@@ -2,7 +2,7 @@ import {
   blocksToText, categoryLabel, formatDate, getFirm, getInsights, getPeople, getPracticeAreas, roleOf,
 } from "./content";
 
-export type SearchType = "Our People" | "Practice Areas" | "Insights" | "The Firm";
+export type SearchType = "Our People" | "Expertise" | "Insights" | "The Firm";
 export type SearchItem = { type: SearchType; title: string; description: string; href: string; keywords: string };
 
 /** Builds the global search index from all content collections (runs at build time). */
@@ -22,7 +22,7 @@ export function buildSearchIndex(): SearchItem[] {
       keywords: kw(p.shortBio, p.biography, p.expertise, p.languages, p.designation),
     })),
     ...practice.map((p) => ({
-      type: "Practice Areas" as const,
+      type: "Expertise" as const,
       title: p.title,
       description: p.summary,
       href: `/practice-areas/${p.slug}`,

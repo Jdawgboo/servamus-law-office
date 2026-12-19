@@ -4,7 +4,7 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { getPracticeAreas } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "Practice Areas",
+  title: "Expertise",
   description: "The areas of law in which Servamus Law advises and represents clients.",
   alternates: { canonical: "/practice-areas" },
 };
@@ -14,11 +14,11 @@ export default function PracticeAreasPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Practice Areas"
+        eyebrow="Expertise"
         title="Our work."
-        lede="Each area of practice is led by lawyers who know its law, its procedure and the commercial realities that surround it."
+        lede="Each area of expertise is led by lawyers who know its law, its procedure and the commercial realities that surround it."
       />
-      <section className="section section--top-tight" aria-label="All practice areas">
+      <section className="section section--top-tight" aria-label="All areas of expertise">
         <div className="container">
           <ol className="pa-list">
             {areas.map((a, i) => (

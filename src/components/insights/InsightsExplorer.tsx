@@ -70,7 +70,7 @@ export function InsightsExplorer({ items, areas, authors }: { items: InsightSumm
           <input id="insight-q" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search titles and content" />
         </div>
         <div className="field">
-          <label htmlFor="insight-area">Practice area</label>
+          <label htmlFor="insight-area">Expertise</label>
           <select id="insight-area" value={area} onChange={(e) => update({ area: e.target.value })}>
             <option value="">All</option>
             {areas.map((a) => <option key={a.value} value={a.value}>{a.label}</option>)}
