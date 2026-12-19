@@ -12,7 +12,7 @@ export function Footer({ site, nav }: { site: SiteSettings; nav: NavGroup[] }) {
       <div className="container">
         <div className="site-footer__top">
           <div className="site-footer__identity">
-            <Link href="/" aria-label="Servamus Law Office — home" className="site-footer__brand">
+            <Link href="/" aria-label="Servamus Law — home" className="site-footer__brand">
               <Wordmark className="wordmark" title="" />
             </Link>
             <p className="site-footer__tagline">

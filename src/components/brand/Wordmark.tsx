@@ -1,7 +1,7 @@
-import { INLINE, MONOGRAM_D, SERVAMUS_ONLY, STACKED } from "./wordmark-paths";
+import { DIVIDER, MONOGRAM_D, SERVAMUS_ONLY, STACKED } from "./wordmark-paths";
 
 type Props = {
-  variant?: "stacked" | "inline" | "servamus";
+  variant?: "divider" | "stacked" | "servamus";
   className?: string;
   /** Accessible name; pass "" when the wordmark sits inside a labelled link. */
   title?: string;
@@ -10,15 +10,19 @@ type Props = {
 /**
  * Servamus wordmark — outlined SVG, coloured with currentColor so it works on
  * white, soft white, charcoal and slate backgrounds.
+ *
+ * The divider lockup (SERVAMUS | LAW) is the primary mark. LAW takes the accent
+ * colour from --wordmark-accent (slate blue by default) and the rule from
+ * --wordmark-rule, so dark surfaces can lighten both.
  */
-export function Wordmark({ variant = "stacked", className, title = "Servamus Law Office" }: Props) {
+export function Wordmark({ variant = "divider", className, title = "Servamus Law" }: Props) {
   const a11y = title ? { role: "img", "aria-label": title } : { "aria-hidden": true as const };
-  if (variant === "inline") {
+  if (variant === "divider") {
     return (
-      <svg viewBox={`0 0 ${INLINE.width} ${INLINE.height}`} className={className} fill="currentColor" {...a11y}>
-        <path d={INLINE.servamus} />
-        <rect x={INLINE.ruleX} y={INLINE.height * 0.12} width="1.4" height={INLINE.height * 0.76} opacity="0.5" />
-        <path d={INLINE.lawOffice} />
+      <svg viewBox={`0 0 ${DIVIDER.width} ${DIVIDER.height}`} className={className} fill="currentColor" {...a11y}>
+        <path d={DIVIDER.servamus} />
+        <rect className="wordmark__rule" x={DIVIDER.ruleX} y="0" width={DIVIDER.ruleW} height={DIVIDER.height} />
+        <path className="wordmark__law" d={DIVIDER.law} />
       </svg>
     );
   }
@@ -32,7 +36,7 @@ export function Wordmark({ variant = "stacked", className, title = "Servamus Law
   return (
     <svg viewBox={`0 0 ${STACKED.width} ${STACKED.height}`} className={className} fill="currentColor" {...a11y}>
       <path d={STACKED.servamus} />
-      <path d={STACKED.lawOffice} />
+      <path d={STACKED.law} />
       {STACKED.rules.map((r, i) => (
         <rect key={i} x={r.x} y={r.y} width={r.w} height={r.h} opacity="0.5" />
       ))}

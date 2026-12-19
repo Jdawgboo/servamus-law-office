@@ -1,4 +1,4 @@
-# Information required from Servamus Law Office
+# Information required from Servamus Law
 
 No firm facts have been invented. Everything below is a placeholder in square brackets (e.g. `[Partner Name 01 — Placeholder]`). Replace it in the listed file, or through the CMS at `/admin`.
 

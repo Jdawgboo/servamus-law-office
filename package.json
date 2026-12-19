@@ -2,7 +2,7 @@
   "name": "servamus-law-office",
   "version": "1.0.0",
   "private": true,
-  "description": "Servamus Law Office — editorial website",
+  "description": "Servamus Law — editorial website",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

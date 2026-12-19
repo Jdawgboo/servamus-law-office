@@ -11,9 +11,13 @@
  *   public/brand/*.svg                       (standalone brand assets)
  *
  * Construction (provisional identity — replace with approved artwork when available):
- *   • SERVAMUS   — Cormorant Garamond Medium, tracked +160/1000
- *   • LAW OFFICE — Inter Medium, tracked +420/1000, centred between two hairline rules
- *   • Line gap   — 0.36 × the serif cap height
+ *   Divider lockup (primary): SERVAMUS | LAW
+ *   • SERVAMUS and LAW — Cormorant Garamond Medium, same size, tracked +340/1000
+ *   • A hairline rule divides the two words; LAW is tinted slate blue
+ *   Stacked lockup (secondary assets):
+ *   • SERVAMUS — Cormorant Garamond Medium, tracked +160/1000
+ *   • LAW      — Inter Medium, tracked +420/1000, centred between two hairline rules
+ *   • Line gap — 0.36 × the serif cap height
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -68,10 +72,10 @@ const S_TRACK = 0.16 * S_SIZE;
 const serv = setLine(serif, "SERVAMUS", S_SIZE, S_TRACK);
 const capH = serv.box.h;
 
-// ── LAW OFFICE (stacked: centred between two hairline rules) ────────────────
+// ── LAW (stacked: centred between two hairline rules) ───────────────────────
 const L_SIZE = 21;
 const L_TRACK = 0.42 * L_SIZE;
-const law = setLine(sans, "LAW OFFICE", L_SIZE, L_TRACK);
+const law = setLine(sans, "LAW", L_SIZE, L_TRACK);
 const GAP = capH * 0.36;
 const stackedW = serv.box.w;
 const lawX = (stackedW - law.box.w) / 2;
@@ -86,16 +90,21 @@ const rules = [
   { x: lawX + law.box.w + RULE_PAD, y: ruleY, w: stackedW - (lawX + law.box.w + RULE_PAD), h: RULE_T },
 ].map((q) => ({ x: r(q.x), y: r(q.y), w: r(q.w), h: r(q.h) }));
 
-// ── Inline lockup: SERVAMUS | LAW OFFICE ────────────────────────────────────
-const servI = setLine(serif, "SERVAMUS", S_SIZE, S_TRACK);
-const lawI = setLine(sans, "LAW OFFICE", 22, 22 * 0.32);
-const RULE_GAP = 34;
-const inlineServD = toD(servI.parts, -servI.box.x1, -servI.box.y1);
-const lawIx = servI.box.w + RULE_GAP * 2 + 1;
-const lawIy = (capH - lawI.box.h) / 2;
-const inlineLawD = toD(lawI.parts, lawIx - lawI.box.x1, lawIy - lawI.box.y1);
-const inlineW = lawIx + lawI.box.w;
+// ── Divider lockup: SERVAMUS | LAW ──────────────────────────────────────────
+// Both words in the serif at one size and tracking; the hairline rule runs a
+// little beyond the cap height, above and below.
+const D_TRACK = 0.34 * S_SIZE;
+const servI = setLine(serif, "SERVAMUS", S_SIZE, D_TRACK);
+const lawI = setLine(serif, "LAW", S_SIZE, D_TRACK);
+const RULE_GAP = capH * 0.95;
+const RULE_W = 2;
+const OVERHANG = capH * 0.16;
+const inlineH = capH + OVERHANG * 2;
+const inlineServD = toD(servI.parts, -servI.box.x1, OVERHANG - servI.box.y1);
 const inlineRuleX = servI.box.w + RULE_GAP;
+const lawIx = inlineRuleX + RULE_W + RULE_GAP;
+const inlineLawD = toD(lawI.parts, lawIx - lawI.box.x1, OVERHANG - lawI.box.y1);
+const inlineW = lawIx + lawI.box.w;
 
 // ── Monogram: geometric S built from two tangent arcs ───────────────────────
 // 64-unit grid. Upper bowl r=9.5 centred (32,22.5); lower bowl r=10.5 centred (32,42.5).
@@ -114,16 +123,17 @@ export const STACKED = {
   width: ${r(stackedW)},
   height: ${r(stackedH)},
   servamus: "${servD}",
-  lawOffice: "${lawD}",
+  law: "${lawD}",
   rules: ${JSON.stringify(rules)},
 } as const;
 
-export const INLINE = {
+export const DIVIDER = {
   width: ${r(inlineW)},
-  height: ${r(capH)},
+  height: ${r(inlineH)},
   servamus: "${inlineServD}",
-  lawOffice: "${inlineLawD}",
+  law: "${inlineLawD}",
   ruleX: ${r(inlineRuleX)},
+  ruleW: ${RULE_W},
 } as const;
 
 export const SERVAMUS_ONLY = {
@@ -143,16 +153,16 @@ const svg = (w, h, body, title) =>
 
 const stackedBody = (fill) =>
   `<g fill="${fill}"><path d="${servD}"/><path d="${lawD}"/>${rules.map((q) => `<rect x="${q.x}" y="${q.y}" width="${q.w}" height="${q.h}" opacity=".55"/>`).join("")}</g>`;
-const inlineBody = (fill, rule) =>
-  `<g fill="${fill}"><path d="${inlineServD}"/><path d="${inlineLawD}"/></g><rect x="${r(inlineRuleX)}" y="${r(capH * 0.12)}" width="1" height="${r(capH * 0.76)}" fill="${rule}"/>`;
+const inlineBody = (fill, accent, rule) =>
+  `<path fill="${fill}" d="${inlineServD}"/><rect x="${r(inlineRuleX)}" y="0" width="${RULE_W}" height="${r(inlineH)}" fill="${rule}"/><path fill="${accent}" d="${inlineLawD}"/>`;
 const monoBody = (stroke, frame) =>
   `${frame ? `<circle cx="32" cy="32" r="29.5" fill="none" stroke="${frame}" stroke-width="1"/>` : ""}<path d="${monoD}" fill="none" stroke="${stroke}" stroke-width="3.4"/>`;
 
 const out = (name, content) => fs.writeFileSync(path.join(root, "public/brand", name), content);
-out("servamus-wordmark-stacked.svg", svg(stackedW, stackedH, stackedBody("#202831"), "Servamus Law Office"));
-out("servamus-wordmark-stacked-light.svg", svg(stackedW, stackedH, stackedBody("#FFFFFF"), "Servamus Law Office"));
-out("servamus-wordmark-inline.svg", svg(inlineW, capH, inlineBody("#202831", "#879DAD"), "Servamus Law Office"));
-out("servamus-wordmark-inline-light.svg", svg(inlineW, capH, inlineBody("#FFFFFF", "#879DAD"), "Servamus Law Office"));
+out("servamus-wordmark-stacked.svg", svg(stackedW, stackedH, stackedBody("#202831"), "Servamus Law"));
+out("servamus-wordmark-stacked-light.svg", svg(stackedW, stackedH, stackedBody("#FFFFFF"), "Servamus Law"));
+out("servamus-wordmark-inline.svg", svg(inlineW, inlineH, inlineBody("#202831", "#405D74", "#879DAD"), "Servamus Law"));
+out("servamus-wordmark-inline-light.svg", svg(inlineW, inlineH, inlineBody("#FFFFFF", "#C2CFD9", "#879DAD"), "Servamus Law"));
 out("servamus-monogram.svg", svg(64, 64, monoBody("#202831", "#879DAD"), "Servamus monogram"));
 out("servamus-monogram-light.svg", svg(64, 64, monoBody("#FFFFFF", "#879DAD"), "Servamus monogram"));
 

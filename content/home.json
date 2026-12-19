@@ -2,7 +2,7 @@
   "hero": {
     "fixedWord": "We",
     "words": ["Serve.", "Protect.", "Prevail."],
-    "eyebrow": "Servamus Law Office",
+    "eyebrow": "Servamus Law",
     "disciplines": ["Arbitration", "Litigation", "Advisory"],
     "intro": "Considered legal counsel — prepared with care, argued with clarity and pursued with conviction.",
     "link": { "label": "Explore our work", "href": "/practice-areas" }

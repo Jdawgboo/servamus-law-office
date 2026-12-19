@@ -122,7 +122,7 @@ export function CvForm({ positions }: { positions: string[] }) {
       </div>
       <div className="field field--check">
         <input id="cv-consent" name="consent" type="checkbox" {...inv("consent")} />
-        <label htmlFor="cv-consent">I consent to Servamus Law Office processing my application as described in the <Link href="/privacy-policy" className="text-link">Privacy Policy</Link>. <span className="req" aria-hidden="true">*</span></label>
+        <label htmlFor="cv-consent">I consent to Servamus Law processing my application as described in the <Link href="/privacy-policy" className="text-link">Privacy Policy</Link>. <span className="req" aria-hidden="true">*</span></label>
         {err("consent")}
       </div>
       {status === "error" && <div className="form-errors" role="alert"><p className="form-errors__title">{message}</p></div>}

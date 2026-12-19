@@ -5,7 +5,7 @@ import { getPracticeAreas } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Practice Areas",
-  description: "The areas of law in which Servamus Law Office advises and represents clients.",
+  description: "The areas of law in which Servamus Law advises and represents clients.",
   alternates: { canonical: "/practice-areas" },
 };
 

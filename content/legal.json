@@ -1,7 +1,7 @@
 {
   "privacy-policy": {
     "title": "Privacy Policy",
-    "description": "How Servamus Law Office collects, uses and protects personal information.",
+    "description": "How Servamus Law collects, uses and protects personal information.",
     "updated": "[Date — Placeholder]",
     "intro": "Template for review. This policy must be completed and approved by the firm, with reference to the data-protection law that applies in its jurisdiction, before the website is launched.",
     "sections": [
@@ -31,12 +31,12 @@
   },
   "terms-of-use": {
     "title": "Terms of Use",
-    "description": "The terms governing use of the Servamus Law Office website.",
+    "description": "The terms governing use of the Servamus Law website.",
     "updated": "[Date — Placeholder]",
     "intro": "Template for review. These terms should be finalised and approved by the firm before launch.",
     "sections": [
       { "heading": "Acceptance", "body": ["By accessing this website you agree to these terms. If you do not agree, please do not use the website."] },
-      { "heading": "Intellectual property", "body": ["Unless otherwise stated, the content, design and brand elements of this website belong to Servamus Law Office. You may view and print content for personal, non-commercial reference, provided the source is acknowledged."] },
+      { "heading": "Intellectual property", "body": ["Unless otherwise stated, the content, design and brand elements of this website belong to Servamus Law. You may view and print content for personal, non-commercial reference, provided the source is acknowledged."] },
       { "heading": "Acceptable use", "body": ["You must not use this website in any way that is unlawful, that could damage or impair its availability, or that attempts to gain unauthorised access to any system."] },
       { "heading": "Limitation of liability", "body": ["[Limitation-of-liability wording appropriate to the firm’s jurisdiction — Placeholder.]"] },
       { "heading": "Governing law", "body": ["[Governing law and jurisdiction — Placeholder.]"] }

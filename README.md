@@ -1,8 +1,8 @@
-# Servamus Law Office — Website
+# Servamus Law — Website
 
 *We Serve. We Protect. We Prevail.*
 
-An editorial website for Servamus Law Office, built with **Next.js 16 (App Router)**, **React 19** and **TypeScript**. Every page is generated as static HTML at build time; only the two form endpoints run on the server.
+An editorial website for Servamus Law, built with **Next.js 16 (App Router)**, **React 19** and **TypeScript**. Every page is generated as static HTML at build time; only the two form endpoints run on the server.
 
 Every piece of firm content lives in plain JSON files under `/content`. All firm-specific facts are **clearly marked placeholders**. See [PLACEHOLDERS.md](PLACEHOLDERS.md) for the full list of information Servamus needs to supply.
 
@@ -130,8 +130,8 @@ To edit locally without auth, uncomment `local_backend: true`, run `npx decap-se
 
 The wordmark is a **provisional identity**, to be replaced with approved artwork if the firm commissions one.
 
-- **Stacked lockup (header, footer):** SERVAMUS in Cormorant Garamond Medium, tracked +160. LAW OFFICE in Inter Medium, tracked +420, sits centred between two hairline rules that span the full width of the name.
-- **Inline lockup (letterheads, document headers):** SERVAMUS | LAW OFFICE.
+- **Divider lockup (header, footer) — the primary mark:** SERVAMUS | LAW. Both words in Cormorant Garamond Medium at the same size, tracked +340, divided by a hairline rule that runs slightly beyond the cap height. LAW is tinted slate blue (mist on dark backgrounds).
+- **Stacked lockup (secondary assets):** SERVAMUS in Cormorant Garamond Medium, tracked +160, with LAW in Inter Medium centred between two hairline rules beneath it.
 - **Monogram (favicon, compact states, social avatars):** a geometric S made of two tangent arcs, with the upper bowl slightly smaller than the lower.
 
 All are true SVG outlines, so they don't depend on fonts. Files are in `public/brand/`, including light versions for charcoal and slate backgrounds. To adjust the proportions, edit the constants in `scripts/build-wordmark.mjs` and run `npm run brand`.

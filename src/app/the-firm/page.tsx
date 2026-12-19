@@ -6,7 +6,7 @@ import { getFirm } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "The Firm",
-  description: "The philosophy, approach and values of Servamus Law Office — We Serve. We Protect. We Prevail.",
+  description: "The philosophy, approach and values of Servamus Law — We Serve. We Protect. We Prevail.",
   alternates: { canonical: "/the-firm" },
 };
 

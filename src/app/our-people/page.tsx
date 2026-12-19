@@ -7,7 +7,7 @@ import { getPeople, getPracticeAreas, type PersonSummary } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Our People",
-  description: "The partners and lawyers of Servamus Law Office.",
+  description: "The partners and lawyers of Servamus Law.",
   alternates: { canonical: "/our-people" },
 };
 

@@ -6,7 +6,7 @@ import { getSite } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Contact Servamus Law Office — office details, location and enquiry form.",
+  description: "Contact Servamus Law — office details, location and enquiry form.",
   alternates: { canonical: "/contact" },
 };
 
@@ -57,7 +57,7 @@ export default function ContactPage() {
           </div>
           <div className="map">
             {c.mapEmbedUrl ? (
-              <iframe src={c.mapEmbedUrl} title="Map showing the Servamus Law Office location" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+              <iframe src={c.mapEmbedUrl} title="Map showing the Servamus Law location" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
             ) : (
               <div className="map__placeholder" role="img" aria-label="Map placeholder — the office map will appear here once configured">
                 <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">

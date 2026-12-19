@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!p) return {};
   return {
     title: p.name,
-    description: `${p.name}, ${roleOf(p.role).label} at Servamus Law Office. ${p.shortBio}`,
+    description: `${p.name}, ${roleOf(p.role).label} at Servamus Law. ${p.shortBio}`,
     alternates: { canonical: `/our-people/${p.slug}` },
     openGraph: { type: "profile", title: p.name },
   };
