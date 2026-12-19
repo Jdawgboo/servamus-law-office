@@ -2,9 +2,9 @@
   "slug": "partner-01",
   "order": 1,
   "published": true,
-  "name": "[Partner Name 01 — Placeholder]",
-  "role": "partner",
-  "designation": "[Designation — Partner]",
+  "name": "[Founder Name — Placeholder]",
+  "role": "founder",
+  "designation": "[Designation — Founder]",
   "practiceAreas": [
     "practice-area-01",
     "practice-area-02"

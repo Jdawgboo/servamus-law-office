@@ -1,7 +1,7 @@
 {
   "overview": {
     "eyebrow": "Overview",
-    "heading": "A law office defined by service.",
+    "heading": "A law firm defined by service.",
     "lede": "Servamus takes its name from the Latin for “we serve”. It is a reminder that the purpose of legal counsel is to advance the interests of those who place their trust in it.",
     "body": [
       "[Firm introduction — Placeholder. A concise account of the firm’s identity, professional orientation and principal work. To be supplied by Servamus.]",
@@ -60,7 +60,7 @@
     "eyebrow": "History",
     "heading": "Our story.",
     "body": [
-      "[Firm history — Placeholder. The founding, development and milestones of Servamus Law Office, if the firm wishes to publish them. This section can be hidden until content is supplied.]"
+      "[Firm history — Placeholder. The founding, development and milestones of Servamus Law, if the firm wishes to publish them. This section can be hidden until content is supplied.]"
     ]
   }
 }

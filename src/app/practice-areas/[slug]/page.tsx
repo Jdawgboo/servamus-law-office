@@ -34,10 +34,10 @@ export default async function PracticeAreaPage({ params }: Params) {
   return (
     <>
       <PageHeader
-        eyebrow={`Practice Area ${String(index + 1).padStart(2, "0")}`}
+        eyebrow={`Expertise ${String(index + 1).padStart(2, "0")}`}
         title={area.title}
         lede={area.intro}
-        crumbs={[{ label: "Practice Areas", href: "/practice-areas" }, { label: area.title }]}
+        crumbs={[{ label: "Expertise", href: "/practice-areas" }, { label: area.title }]}
       />
 
       <div className="container detail-layout">

@@ -1,11 +1,12 @@
-import { getPracticeAreas, ROLES, CATEGORIES } from "./content";
+import { getPeople, getPracticeAreas, CATEGORIES } from "./content";
 
 export type NavLink = { label: string; href: string };
 export type NavGroup = { id: string; label: string; href: string; intro: string; links: NavLink[] };
 
-/** Primary navigation. Practice areas are generated from content. */
+/** Primary navigation. Areas of expertise are generated from content. */
 export function getNavigation(): NavGroup[] {
   const practice = getPracticeAreas();
+  const people = getPeople();
   return [
     {
       id: "firm",
@@ -21,20 +22,17 @@ export function getNavigation(): NavGroup[] {
     },
     {
       id: "practice",
-      label: "Practice Areas",
+      label: "Expertise",
       href: "/practice-areas",
       intro: "The areas of law in which we advise and represent.",
-      links: [{ label: "All Practice Areas", href: "/practice-areas" }, ...practice.map((p) => ({ label: p.title, href: `/practice-areas/${p.slug}` }))],
+      links: [{ label: "All Areas of Expertise", href: "/practice-areas" }, ...practice.map((p) => ({ label: p.title, href: `/practice-areas/${p.slug}` }))],
     },
     {
       id: "people",
       label: "Our People",
       href: "/our-people",
       intro: "The lawyers behind our work.",
-      links: [
-        { label: "All Professionals", href: "/our-people" },
-        ...ROLES.filter((r) => r.id !== "counsel").map((r) => ({ label: r.plural, href: `/our-people?role=${r.param}` })),
-      ],
+      links: [{ label: "Meet Our People", href: "/our-people" }, ...people.map((p) => ({ label: p.name, href: `/our-people/${p.slug}` }))],
     },
     {
       id: "insights",

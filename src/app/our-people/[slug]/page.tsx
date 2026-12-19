@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!p) return {};
   return {
     title: p.name,
-    description: `${p.name}, ${roleOf(p.role).label} at Servamus Law Office. ${p.shortBio}`,
+    description: `${p.name}, ${roleOf(p.role).label} at Servamus Law. ${p.shortBio}`,
     alternates: { canonical: `/our-people/${p.slug}` },
     openGraph: { type: "profile", title: p.name },
   };
@@ -55,7 +55,7 @@ export default async function PersonPage({ params }: Params) {
             <dl className="facts facts--stacked">
               {areas.length > 0 && (
                 <div>
-                  <dt>Practice areas</dt>
+                  <dt>Expertise</dt>
                   <dd>
                     {areas.map((a, i) => (
                       <span key={a.slug}>{i > 0 && " · "}<Link href={`/practice-areas/${a.slug}`} className="text-link">{a.title}</Link></span>
@@ -90,7 +90,7 @@ export default async function PersonPage({ params }: Params) {
         {pubs.length > 0 && <RowSection label="Publications" id="publications"><InsightRows items={pubs} compact /></RowSection>}
         {person.speaking.length > 0 && <RowSection label="Speaking engagements" id="speaking"><LineList items={person.speaking} /></RowSection>}
         <div className="profile-body__back">
-          <Link href="/our-people" className="arrow-link"><span className="arrow arrow--back" aria-hidden="true">←</span> All professionals</Link>
+          <Link href="/our-people" className="arrow-link"><span className="arrow arrow--back" aria-hidden="true">←</span> Our people</Link>
         </div>
       </div>
 

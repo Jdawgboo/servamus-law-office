@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import type { SearchItem, SearchType } from "@/lib/search";
 
-const GROUP_ORDER: SearchType[] = ["Our People", "Practice Areas", "Insights", "The Firm"];
+const GROUP_ORDER: SearchType[] = ["Our People", "Expertise", "Insights", "The Firm"];
 
 function score(item: SearchItem, terms: string[]): number {
   const title = item.title.toLowerCase();
@@ -83,7 +83,7 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
       <div className="search-dialog__panel">
         <div className="search-dialog__head container">
           <label htmlFor="site-search" className="visually-hidden">
-            Search people, practice areas, insights and firm information
+            Search people, expertise, insights and firm information
           </label>
           <input
             ref={inputRef}
@@ -122,7 +122,7 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
           </p>
           {error && <p className="search-dialog__hint">Search is temporarily unavailable. Please try again shortly.</p>}
           {!error && !q.trim() && (
-            <p className="search-dialog__hint">Search across our people, practice areas, insights and firm information.</p>
+            <p className="search-dialog__hint">Search across our people, expertise, insights and firm information.</p>
           )}
           {!error && q.trim() && index && flat.length === 0 && (
             <p className="search-dialog__hint">No results for “{q.trim()}”. Try a different or broader term.</p>

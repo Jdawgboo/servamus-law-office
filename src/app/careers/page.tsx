@@ -7,7 +7,7 @@ import { formatDate, getCareers, getSite, getVacancies } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Careers",
-  description: "Working at Servamus Law Office — current opportunities, internships and how to apply.",
+  description: "Working at Servamus Law — current opportunities, internships and how to apply.",
   alternates: { canonical: "/careers" },
 };
 

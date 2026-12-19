@@ -7,7 +7,7 @@ import { getInsights, getPeople, getPracticeAreas, toInsightSummary } from "@/li
 
 export const metadata: Metadata = {
   title: "Insights",
-  description: "Articles, legal updates, case analysis, research and news from Servamus Law Office.",
+  description: "Articles, legal updates, case analysis, research and news from Servamus Law.",
   alternates: { canonical: "/insights" },
 };
 

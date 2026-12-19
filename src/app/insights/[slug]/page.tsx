@@ -82,7 +82,7 @@ export default async function InsightPage({ params }: Params) {
             <ShareControls url={url} title={insight.title} />
             {areas.length > 0 && (
               <div className="article__tags">
-                <p className="share__label">Practice areas</p>
+                <p className="share__label">Expertise</p>
                 <ul>{areas.map((a) => <li key={a.slug}><Link href={`/practice-areas/${a.slug}`} className="text-link">{a.title}</Link></li>)}</ul>
               </div>
             )}

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Monogram, Wordmark } from "@/components/brand/Wordmark";
+import { Wordmark } from "@/components/brand/Wordmark";
 import { SearchDialog } from "@/components/search/SearchDialog";
 import type { NavGroup } from "@/lib/nav";
 
@@ -98,12 +98,8 @@ export function Header({ nav }: { nav: NavGroup[] }) {
         data-menu={openId || mobileOpen ? "" : undefined}
       >
         <div className="site-header__bar container">
-          <Link href="/" className="site-header__brand" aria-label="Servamus Law Office — home">
+          <Link href="/" className="site-header__brand" aria-label="Servamus Law — home">
             <Wordmark className="wordmark wordmark--full" title="" />
-            <span className="wordmark--compact">
-              <Monogram className="monogram" title="" />
-              <Wordmark variant="servamus" className="wordmark wordmark--short" title="" />
-            </span>
           </Link>
 
           <nav className="primary-nav" aria-label="Main">

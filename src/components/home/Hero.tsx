@@ -1,30 +1,20 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import Link from "next/link";
+import { useState } from "react";
 import { FluidBackground } from "./FluidBackground";
 import type { HomeContent } from "@/lib/content";
 
-const HOLD_MS = 3600;
-
 /**
- * Hero statement. "We" is a separate, static element that never re-renders or
- * moves. Only the second word cycles. All words share one grid cell, so the
- * slot is always as wide as the longest word — zero layout shift.
+ * Hero statement. The three phrases are set together as one fixed statement —
+ * nothing in the type moves. Only the silk background behind it flows, and
+ * visitors can pause that motion.
  */
 export function Hero({ hero }: { hero: HomeContent["hero"] }) {
-  const words = hero.words;
-  const [state, setState] = useState<{ index: number; prev: number | null }>({ index: 0, prev: null });
   const [paused, setPaused] = useState(false);
-
-  useEffect(() => {
-    if (paused || words.length < 2) return;
-    const id = window.setInterval(() => {
-      setState((s) => ({ prev: s.index, index: (s.index + 1) % words.length }));
-    }, HOLD_MS);
-    return () => window.clearInterval(id);
-  }, [paused, words.length]);
-
-  const fullStatement = words.map((w) => `${hero.fixedWord} ${w}`).join(" ");
+  const phrases = hero.words.map((w) => `${hero.fixedWord} ${w}`);
+  // Two phrases on the first line, the rest on the second (one per line on small screens).
+  const lines = [hero.words.slice(0, 2), hero.words.slice(2)].filter((l) => l.length > 0);
 
   return (
     <section className="hero" aria-labelledby="hero-title">
@@ -37,24 +27,33 @@ export function Hero({ hero }: { hero: HomeContent["hero"] }) {
       <div className="hero__content container">
         <p className="hero__eyebrow eyebrow">{hero.eyebrow}</p>
         <h1 id="hero-title" className="hero__title">
-          <span className="visually-hidden">{fullStatement}</span>
-          <span className="hero__line" aria-hidden="true">
-            <span className="hero__fixed">{hero.fixedWord}</span>
-            <span className="hero__space"> </span>
-            <span className="hero__words">
-              {words.map((w, i) => (
-                <span
-                  key={w}
-                  className="hero__word"
-                  data-state={i === state.index ? "in" : i === state.prev ? "out" : "idle"}
-                >
-                  {w}
-                </span>
-              ))}
-            </span>
+          <span className="visually-hidden">{phrases.join(" ")}</span>
+          <span aria-hidden="true">
+            {lines.map((line, li) => (
+              <span key={li} className="hero__line">
+                {line.map((w) => (
+                  <span key={w} className="hero__phrase">
+                    <span className="hero__we">{hero.fixedWord}</span> <em className="hero__word">{w}</em>
+                  </span>
+                ))}
+              </span>
+            ))}
           </span>
         </h1>
+        {hero.disciplines.length > 0 && (
+          <p className="hero__disciplines">
+            {hero.disciplines.map((d, i) => (
+              <span key={d}>
+                {i > 0 && <span className="hero__slash" aria-hidden="true">/</span>}
+                {d}
+              </span>
+            ))}
+          </p>
+        )}
         <p className="hero__intro">{hero.intro}</p>
+        <Link href={hero.link.href} className="hero__cta">
+          {hero.link.label} <span className="arrow" aria-hidden="true">→</span>
+        </Link>
       </div>
 
       <div className="hero__footer container">
