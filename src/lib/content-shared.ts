@@ -29,7 +29,7 @@ export type SiteSettings = {
 };
 
 export type HomeContent = {
-  hero: { fixedWord: string; words: string[]; eyebrow: string; intro: string };
+  hero: { fixedWord: string; words: string[]; eyebrow: string; disciplines: string[]; intro: string; link: Link };
   introduction: { eyebrow: string; statement: string; body: string[]; link: Link };
   contactInvitation: { eyebrow: string; heading: string; body: string; primary: Link; secondary: Link };
 };
